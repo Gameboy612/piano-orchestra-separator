@@ -33,8 +33,8 @@ the median real-time factor and SI-SDR. <a href="./">&larr; back to the separato
 
 <div class="card">
 <div class="row">
-  <label>Clip length <input type="number" id="secs" value="30" min="12" max="60" step="6"> s</label>
-  <label>Repetitions <input type="number" id="reps" value="5" min="1" max="9"> per model</label>
+  <label>Clip length <input type="number" id="secs" value="10" min="10" max="60" step="2"> s</label>
+  <label>Repetitions <input type="number" id="reps" value="3" min="1" max="9"> per model</label>
   <button class="primary" id="run">Run benchmark</button>
   <button id="stop" disabled>Stop</button>
 </div>
@@ -54,6 +54,12 @@ the repetitions, if you only need a rough number.</div>
 <div class="card">
 <h2 style="margin-top:0">Models</h2>
 <div id="models"></div>
+<div class="sub" style="margin-top:10px">
+Nine builds, in pipeline order: the reference, its int8 and pruned int8 versions, then the four
+students. The two synthetic-only students have no dead <code>fc3</code> rows, so on those builds
+the pruning step keeps all 2 974 rows and changes nothing; the label describes the step, not a
+guarantee that it removed weights.
+</div>
 </div>
 
 <div class="card">
@@ -72,14 +78,26 @@ spread in RTF is the timing noise. HDMC does not appear because the page's engin
 </div>
 </div>
 
+<div class="card" id="listenCard" hidden>
+<h2 style="margin-top:0">Listen</h2>
+<table><thead><tr><th>model</th><th>piano</th><th>orchestra</th></tr></thead>
+<tbody id="listen"></tbody></table>
+<div class="sub" style="margin-top:8px">Rendered by the same run that produced the numbers above.
+The clip is the same one that was scored, so you can hear exactly what the SI-SDR measures.</div>
+</div>
+
 <script src="engine.js"></script>
 <script>
 const MODELS = [
-  {name:'hdmc-student', label:'KD (HDMC)',            mb:'4.2 MB'},
-  {name:'student',      label:'KD (UMX20)',           mb:'4.1 MB'},
-  {name:'umx',          label:'UMX20 INT8 + Pruning', mb:'15.3 MB'},
-  {name:'umx-base',     label:'UMX20 INT8',           mb:'16.6 MB'},
-  {name:'umx-fp32',     label:'UMX20 FP32',           mb:'60.2 MB'},
+  {name:'umx-fp32',         label:'UMX20 FP32',                      mb:'71.2 MB'},
+  {name:'umx-base',         label:'UMX20 INT8',                      mb:'16.6 MB'},
+  {name:'umx',              label:'UMX20 INT8 + Pruning',            mb:'15.3 MB'},
+  {name:'student',          label:'KD (UMX20) PCD · INT8 + Pruning', mb:'4.1 MB'},
+  {name:'hdmc-student',     label:'KD (HDMC) PCD · INT8 + Pruning',  mb:'4.2 MB'},
+  {name:'kd-synth-umx',     label:'KD (UMX20) Synthetic · INT8 + Pruning', mb:'5.5 MB'},
+  {name:'kd-synth-hdmc',    label:'KD (HDMC) Synthetic · INT8 + Pruning',  mb:'5.5 MB'},
+  {name:'kd-synth-pcd-umx', label:'KD (UMX20) Synthetic+PCD · INT8 + Pruning', mb:'5.5 MB'},
+  {name:'kd-synth-pcd-hdmc',label:'KD (HDMC) Synthetic+PCD · INT8 + Pruning',  mb:'5.5 MB'},
 ];
 // Beethoven only: four different textures from two sonatas plus two concertos.
 // A 30 s clip takes the first 2.5 excerpts, cycling if a longer clip is requested.
@@ -155,6 +173,41 @@ function siSdr(ref, est) {
   return Math.max(-30, Math.min(30, 10 * Math.log10(tt / nn)));
 }
 
+function wavUrl(L, R) {
+  const n = L.length, sr = 44100, buf = new ArrayBuffer(44 + n * 4), v = new DataView(buf);
+  const w = (off, str) => { for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 4, true); v.setUint16(32, 4, true);
+  v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 4, true);
+  let peak = 0;
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
+  const g = peak > 0.99 ? 0.99 / peak : 1;
+  for (let i = 0; i < n; i++) {
+    v.setInt16(44 + i * 4, Math.max(-32768, Math.min(32767, Math.round(L[i] * g * 32767))), true);
+    v.setInt16(46 + i * 4, Math.max(-32768, Math.min(32767, Math.round(R[i] * g * 32767))), true);
+  }
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+
+function addAudio(label, out) {
+  $('listenCard').hidden = false;
+  const tr = document.createElement('tr');
+  const cell = (url) => {
+    const td = document.createElement('td');
+    const a = document.createElement('audio');
+    a.controls = true; a.style.width = '260px'; a.src = url;
+    td.appendChild(a);
+    return td;
+  };
+  const td0 = document.createElement('td');
+  td0.textContent = label;
+  tr.appendChild(td0);
+  tr.appendChild(cell(wavUrl(out.pianoL, out.pianoR)));
+  tr.appendChild(cell(wavUrl(out.orchL, out.orchR)));
+  $('listen').appendChild(tr);
+}
+
 function median(xs) {
   const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
@@ -198,10 +251,12 @@ async function run() {
     catch (e) { $('msg').textContent = meta.label + ': ' + e.message; continue; }
 
     const rtfs = [], sisP = [], sisO = [];
+    let lastOut = null;
     for (let r = 0; r < reps && !stopFlag; r++) {
       $('msg').textContent = `${meta.label} — run ${r + 1}/${reps}`;
       const t0 = performance.now();
       const out = await sep.process(clip.mix, 6.0, () => {});
+      lastOut = out;
       const dt = (performance.now() - t0) / 1000;
       rtfs.push(dt / clip.seconds);
       const sp = (siSdr(clip.refP.left, out.pianoL) + siSdr(clip.refP.right, out.pianoR)) / 2;
@@ -213,6 +268,7 @@ async function run() {
       await new Promise(r2 => setTimeout(r2, 0));
     }
     renderRow(meta, rtfs, sisP, sisO, clip.seconds);
+    if (lastOut) addAudio(meta.label, lastOut);
   }
   $('msg').textContent = stopFlag ? 'stopped' : 'done';
   $('run').disabled = false; $('stop').disabled = true;
