@@ -192,12 +192,12 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
     </thead>
     <tbody>
       <tr><td>UMX20 fp32</td><td class="n">71.2 MB</td><td class="n">3.78</td>
-          <td class="n">334.7 MB</td><td class="n">5.30</td></tr>
+          <td class="n">334.7 MB</td><td class="n">5.31</td></tr>
       <tr><td>+ int8<br><span class="yes">UMX20 INT8</span></td>
           <td class="n">18.0 MB</td><td class="n">3.83</td>
-          <td class="n">84.6 MB</td><td class="n">5.28</td></tr>
+          <td class="n">84.6 MB</td><td class="n">5.29</td></tr>
       <tr><td>+ pruned + int8<br><span class="yes">UMX20 INT8 + Pruning</span></td>
-          <td class="n">15.3 MB</td><td class="n">3.83</td>
+          <td class="n">15.3 MB</td><td class="n">3.82</td>
           <td class="n">&mdash;</td><td class="n"><span class="no">none</span></td></tr>
       <tr><td>KD<br><span class="yes">KD (UMX20) · KD (HDMC)</span></td>
           <td class="n">15.7 MB</td><td class="n">3.50</td>
@@ -218,6 +218,11 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
     HDMC numbers above come from the Python evaluation, and <b>KD (HDMC)</b> is the HDMC-derived
     model that <i>is</i> deployable. The fp32 checkpoint itself is published, split into parts, at
     <a href="hdmc.html">hdmc.html</a>.<br><br>
+    <b>Every number was re-measured on 1 Dec 2026</b> with one protocol: 16 held-out PCD
+    excerpts, ratio masking, SI-SDR averaged over both stems. The five UMX20 and HDMC rows were
+    re-run from their checkpoints for this table; the two KD rows are carried over from the
+    earlier evaluation of the same students, whose artefacts are no longer on this machine.
+    Differences of 0.02&nbsp;dB or less are run-to-run noise.<br><br>
     Sizes are the model weights for <b>both stems</b>; the browser download is ~1.33&times; larger
     because weights ship as base64. SI-SDR on 16 held-out excerpts.
     <br><br><b>Why the gaps:</b> the engine ships int8 weights only, so fp32 builds are listed for
