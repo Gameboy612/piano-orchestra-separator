@@ -137,7 +137,11 @@ function siSdr(ref, est) {
     const r = ref[i] - mr, t = a * r, nz = (est[i] - me) - t;
     tt += t * t; nn += nz * nz;
   }
-  return 10 * Math.log10((tt + 1e-12) / (nn + 1e-12));
+  // a silent estimate captures no target energy (tt→0) and must score badly, not 0 dB,
+  // which is what the raw ratio would give; an exact estimate has nn→0 and must score well.
+  if (tt < 1e-9 * (rr + 1e-12)) return -30;
+  if (nn < 1e-9 * (tt + 1e-12)) return 30;
+  return Math.max(-30, Math.min(30, 10 * Math.log10(tt / nn)));
 }
 
 function median(xs) {
