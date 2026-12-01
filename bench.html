@@ -55,10 +55,12 @@ the repetitions, if you only need a rough number.</div>
 <h2 style="margin-top:0">Models</h2>
 <div id="models"></div>
 <div class="sub" style="margin-top:10px">
-Nine builds, in pipeline order: the reference, its int8 and pruned int8 versions, then the four
-students. The two synthetic-only students have no dead <code>fc3</code> rows, so on those builds
-the pruning step keeps all 2 974 rows and changes nothing; the label describes the step, not a
-guarantee that it removed weights.
+Eleven builds, in pipeline order: the reference, its int8 and pruned int8 versions, then each
+student in full precision and at int8 with pruning. The FP32 students exist because quantisation should cost nothing; for the two PCD students the
+original float weights no longer exist, so their FP32 build is the dequantised int8 and must score
+identically to it. The two synthetic-only students have no dead <code>fc3</code> rows, so on those
+builds the pruning step keeps all 2 974 rows and changes nothing; the label describes the step, not
+a guarantee that it removed weights.
 </div>
 </div>
 
@@ -92,7 +94,9 @@ const MODELS = [
   {name:'umx-fp32',         label:'UMX20 FP32',                      mb:'71.2 MB'},
   {name:'umx-base',         label:'UMX20 INT8',                      mb:'16.6 MB'},
   {name:'umx',              label:'UMX20 INT8 + Pruning',            mb:'15.3 MB'},
+  {name:'student-fp32',     label:'KD (UMX20) PCD · FP32',           mb:'15.5 MB'},
   {name:'student',          label:'KD (UMX20) PCD · INT8 + Pruning', mb:'4.1 MB'},
+  {name:'hdmc-student-fp32',label:'KD (HDMC) PCD · FP32',            mb:'15.5 MB'},
   {name:'hdmc-student',     label:'KD (HDMC) PCD · INT8 + Pruning',  mb:'4.2 MB'},
   {name:'kd-synth-umx',     label:'KD (UMX20) Synthetic · INT8 + Pruning', mb:'5.5 MB'},
   {name:'kd-synth-hdmc',    label:'KD (HDMC) Synthetic · INT8 + Pruning',  mb:'5.5 MB'},
