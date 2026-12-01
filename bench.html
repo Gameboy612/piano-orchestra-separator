@@ -59,8 +59,9 @@ the repetitions, if you only need a rough number.</div>
 <table><thead><tr>
   <th>model</th><th class="n">weights</th><th class="n">runs</th>
   <th class="n">median RTF</th><th class="n">min–max RTF</th>
-  <th class="n">SI-SDR (dB)</th><th class="n">audio (s)</th>
-</tr></thead><tbody id="rows"><tr><td colspan="7" class="sub">no results yet</td></tr></tbody></table>
+  <th class="n">SI-SDR piano</th><th class="n">SI-SDR orch</th>
+  <th class="n">SI-SDR mean</th><th class="n">audio (s)</th>
+</tr></thead><tbody id="rows"><tr><td colspan="9" class="sub">no results yet</td></tr></tbody></table>
 <div class="sub" style="margin-top:10px">
 RTF = compute time ÷ audio duration, so lower is better and below 1 is faster than real time.
 SI-SDR is scored against the reference stems, higher is better; it is deterministic for a given
@@ -105,7 +106,8 @@ async function buildClip(seconds) {
   while (items.length < need) items.push(EXCERPTS[items.length % EXCERPTS.length]);
   const n = items.length * per * sr;
   const mix = { left: new Float32Array(n), right: new Float32Array(n) };
-  const ref = { left: new Float32Array(n), right: new Float32Array(n) };
+  const refP = { left: new Float32Array(n), right: new Float32Array(n) };
+  const refO = { left: new Float32Array(n), right: new Float32Array(n) };
   let off = 0;
   for (const id of items) {
     const base = 'compare/audio/' + id + '/';
@@ -116,12 +118,12 @@ async function buildClip(seconds) {
       const pl = p.L[i], pr = p.R[i], ol = o.L[i], or = o.R[i];
       mix.left[off + i]  = pl + ol;
       mix.right[off + i] = pr + or;
-      ref.left[off + i]  = pl;
-      ref.right[off + i] = pr;
+      refP.left[off + i] = pl; refP.right[off + i] = pr;
+      refO.left[off + i] = ol; refO.right[off + i] = or;
     }
     off += len;
   }
-  return { mix, ref, seconds: off / sr, items: items.length };
+  return { mix, refP, refO, seconds: off / sr, items: items.length };
 }
 
 // ---------------------------------------------------------------- SI-SDR
@@ -184,28 +186,29 @@ async function run() {
     try { sep = await loadModel(name); }
     catch (e) { $('msg').textContent = meta.label + ': ' + e.message; continue; }
 
-    const rtfs = [], sisdrs = [];
+    const rtfs = [], sisP = [], sisO = [];
     for (let r = 0; r < reps && !stopFlag; r++) {
       $('msg').textContent = `${meta.label} — run ${r + 1}/${reps}`;
       const t0 = performance.now();
       const out = await sep.process(clip.mix, 6.0, () => {});
       const dt = (performance.now() - t0) / 1000;
       rtfs.push(dt / clip.seconds);
-      const sp = siSdr(clip.ref.left, out.pianoL), so = siSdr(clip.ref.right, out.pianoR);
-      const op = siSdr(clip.ref.left, out.orchL), oo = siSdr(clip.ref.right, out.orchR);
-      sisdrs.push((sp + so + op + oo) / 4);
+      const sp = (siSdr(clip.refP.left, out.pianoL) + siSdr(clip.refP.right, out.pianoR)) / 2;
+      const so = (siSdr(clip.refO.left, out.orchL) + siSdr(clip.refO.right, out.orchR)) / 2;
+      sisP.push(sp); sisO.push(so);
       done++;
       $('bar').style.width = (100 * done / total).toFixed(1) + '%';
-      renderRow(meta, rtfs, sisdrs, clip.seconds);
+      renderRow(meta, rtfs, sisP, sisO, clip.seconds);
       await new Promise(r2 => setTimeout(r2, 0));
     }
-    renderRow(meta, rtfs, sisdrs, clip.seconds);
+    renderRow(meta, rtfs, sisP, sisO, clip.seconds);
   }
   $('msg').textContent = stopFlag ? 'stopped' : 'done';
   $('run').disabled = false; $('stop').disabled = true;
 }
 
-function renderRow(meta, rtfs, sisdrs, secs) {
+function renderRow(meta, rtfs, sisP, sisO, secs) {
+  const sis = sisP.map((v, i) => (v + sisO[i]) / 2);
   const rows = $('rows');
   let tr = rows.querySelector(`tr[data-m="${meta.name}"]`);
   if (!tr) {
@@ -217,7 +220,9 @@ function renderRow(meta, rtfs, sisdrs, secs) {
     <td class="n">${rtfs.length}</td>
     <td class="n"><b>${median(rtfs).toFixed(2)}</b></td>
     <td class="n">${Math.min(...rtfs).toFixed(2)}–${Math.max(...rtfs).toFixed(2)}</td>
-    <td class="n"><b>${median(sisdrs).toFixed(2)}</b></td>
+    <td class="n">${median(sisP).toFixed(2)}</td>
+    <td class="n">${median(sisO).toFixed(2)}</td>
+    <td class="n"><b>${median(sis).toFixed(2)}</b></td>
     <td class="n">${secs.toFixed(1)}</td>`;
 }
 
