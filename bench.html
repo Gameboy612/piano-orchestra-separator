@@ -99,31 +99,30 @@ async function decodeUrl(url) {
 }
 
 async function buildClip(seconds) {
-  const per = 12;                                  // every excerpt is 12 s
-  const need = Math.ceil(seconds / per);
-  const items = [];
-  for (let i = 0; items.length < need && i < EXCERPTS.length; i++) items.push(EXCERPTS[i]);
-  while (items.length < need) items.push(EXCERPTS[items.length % EXCERPTS.length]);
-  const n = items.length * per * sr;
-  const mix = { left: new Float32Array(n), right: new Float32Array(n) };
-  const refP = { left: new Float32Array(n), right: new Float32Array(n) };
-  const refO = { left: new Float32Array(n), right: new Float32Array(n) };
-  let off = 0;
-  for (const id of items) {
+  const per = 12;                                   // every excerpt is 12 s
+  const target = Math.round(seconds * sr);          // exact length requested
+  const mix = { left: new Float32Array(target), right: new Float32Array(target) };
+  const refP = { left: new Float32Array(target), right: new Float32Array(target) };
+  const refO = { left: new Float32Array(target), right: new Float32Array(target) };
+  let off = 0, k = 0, used = [];
+  while (off < target) {
+    const id = EXCERPTS[k % EXCERPTS.length];
+    k++;
     const base = 'compare/audio/' + id + '/';
     const p = await decodeUrl(base + 'ref_piano.m4a');
     const o = await decodeUrl(base + 'ref_orch.m4a');
-    const len = Math.min(per * sr, p.L.length, o.L.length);
+    const len = Math.min(per * sr, p.L.length, o.L.length, target - off);
+    if (len <= 0) break;
     for (let i = 0; i < len; i++) {
-      const pl = p.L[i], pr = p.R[i], ol = o.L[i], or = o.R[i];
-      mix.left[off + i]  = pl + ol;
-      mix.right[off + i] = pr + or;
-      refP.left[off + i] = pl; refP.right[off + i] = pr;
-      refO.left[off + i] = ol; refO.right[off + i] = or;
+      mix.left[off + i]  = p.L[i] + o.L[i];
+      mix.right[off + i] = p.R[i] + o.R[i];
+      refP.left[off + i] = p.L[i]; refP.right[off + i] = p.R[i];
+      refO.left[off + i] = o.L[i]; refO.right[off + i] = o.R[i];
     }
+    used.push(id.replace(/^2-/, '').replace(/_/g, ' '));
     off += len;
   }
-  return { mix, refP, refO, seconds: off / sr, items: items.length };
+  return { mix, refP, refO, seconds: off / sr, used };
 }
 
 // ---------------------------------------------------------------- SI-SDR
@@ -175,7 +174,9 @@ async function run() {
 
   $('msg').textContent = 'building the test clip…';
   const clip = await buildClip(secs);
-  $('msg').textContent = `clip: ${clip.seconds.toFixed(1)} s from ${clip.items} excerpts`;
+  $('msg').innerHTML = `clip: <b>${clip.seconds.toFixed(1)} s</b> concatenated from ` +
+    clip.used.map(u => `<code>${u}</code>`).join(' · ') +
+    ' — the stems are the ground truth, so SI-SDR here is measured, not estimated.';
   const total = picks.length * reps;
   let done = 0;
 
