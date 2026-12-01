@@ -216,7 +216,8 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
     334.7 MB in fp32 (446 MB as a browser download) and 84.6 MB at int8. Its dead-row pruning is
     also unavailable: HDMC has no subnormal weights, so nothing can be deleted for free. The
     HDMC numbers above come from the Python evaluation, and <b>KD (HDMC)</b> is the HDMC-derived
-    model that <i>is</i> deployable.<br><br>
+    model that <i>is</i> deployable. The fp32 checkpoint itself is published, split into parts, at
+    <a href="hdmc.html">hdmc.html</a>.<br><br>
     Sizes are the model weights for <b>both stems</b>; the browser download is ~1.33&times; larger
     because weights ship as base64. SI-SDR on 16 held-out excerpts.
     <br><br><b>Why the gaps:</b> the engine ships int8 weights only, so fp32 builds are listed for

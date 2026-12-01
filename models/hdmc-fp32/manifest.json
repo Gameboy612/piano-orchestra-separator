@@ -1,0 +1,3852 @@
+{
+ "model": "HDMC20_R_H_HU_HUS",
+ "dtype": "float32",
+ "params": 83633212,
+ "total_bytes": 334532848,
+ "parts": [
+  {
+   "file": "part-00.bin",
+   "bytes": 78261920,
+   "sha256": "722a4714fffa6bc98a8c7f8b81028c5596df6fdd96dcecb2d438fcc90f308602"
+  },
+  {
+   "file": "part-01.bin",
+   "bytes": 78114944,
+   "sha256": "9a9cf0ec065f2d6f88c5113e9bbe15ae7e0900da2b9d833395ec4fc7c3ade149"
+  },
+  {
+   "file": "part-02.bin",
+   "bytes": 75543552,
+   "sha256": "682d9f98381af53d6642296c690761756041f228ab147bc760a707edb8f18829"
+  },
+  {
+   "file": "part-03.bin",
+   "bytes": 75822080,
+   "sha256": "7025d475e8b232ea8be30bc206c22f277bbee8679fce8b8176f4957ac8c43194"
+  },
+  {
+   "file": "part-04.bin",
+   "bytes": 26790352,
+   "sha256": "ece5701bef92000ea980afd1bbb8c92750e22e5c9720f69037afcd67009c5759"
+  }
+ ],
+ "tensors": [
+  {
+   "name": "encoder.0.conv.weight",
+   "shape": [
+    48,
+    4,
+    8,
+    1
+   ],
+   "part": 0,
+   "offset": 0,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.0.conv.bias",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 6144,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.0.rewrite.weight",
+   "shape": [
+    96,
+    48,
+    1,
+    1
+   ],
+   "part": 0,
+   "offset": 6336,
+   "bytes": 18432
+  },
+  {
+   "name": "encoder.0.rewrite.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 24768,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.0.weight",
+   "shape": [
+    12,
+    48,
+    3
+   ],
+   "part": 0,
+   "offset": 25152,
+   "bytes": 6912
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.0.bias",
+   "shape": [
+    12
+   ],
+   "part": 0,
+   "offset": 32064,
+   "bytes": 48
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.1.weight",
+   "shape": [
+    12
+   ],
+   "part": 0,
+   "offset": 32112,
+   "bytes": 48
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.1.bias",
+   "shape": [
+    12
+   ],
+   "part": 0,
+   "offset": 32160,
+   "bytes": 48
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.3.weight",
+   "shape": [
+    96,
+    12,
+    1
+   ],
+   "part": 0,
+   "offset": 32208,
+   "bytes": 4608
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.3.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 36816,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.4.weight",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 37200,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.4.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 37584,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.0.dconv.layers.0.6.scale",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 37968,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.0.weight",
+   "shape": [
+    12,
+    48,
+    3
+   ],
+   "part": 0,
+   "offset": 38160,
+   "bytes": 6912
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.0.bias",
+   "shape": [
+    12
+   ],
+   "part": 0,
+   "offset": 45072,
+   "bytes": 48
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.1.weight",
+   "shape": [
+    12
+   ],
+   "part": 0,
+   "offset": 45120,
+   "bytes": 48
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.1.bias",
+   "shape": [
+    12
+   ],
+   "part": 0,
+   "offset": 45168,
+   "bytes": 48
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.3.weight",
+   "shape": [
+    96,
+    12,
+    1
+   ],
+   "part": 0,
+   "offset": 45216,
+   "bytes": 4608
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.3.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 49824,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.4.weight",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 50208,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.4.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 50592,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.0.dconv.layers.1.6.scale",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 50976,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.1.conv.weight",
+   "shape": [
+    96,
+    48,
+    8,
+    1
+   ],
+   "part": 0,
+   "offset": 51168,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.1.conv.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 198624,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.1.rewrite.weight",
+   "shape": [
+    192,
+    96,
+    1,
+    1
+   ],
+   "part": 0,
+   "offset": 199008,
+   "bytes": 73728
+  },
+  {
+   "name": "encoder.1.rewrite.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 272736,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.0.weight",
+   "shape": [
+    24,
+    96,
+    3
+   ],
+   "part": 0,
+   "offset": 273504,
+   "bytes": 27648
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.0.bias",
+   "shape": [
+    24
+   ],
+   "part": 0,
+   "offset": 301152,
+   "bytes": 96
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.1.weight",
+   "shape": [
+    24
+   ],
+   "part": 0,
+   "offset": 301248,
+   "bytes": 96
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.1.bias",
+   "shape": [
+    24
+   ],
+   "part": 0,
+   "offset": 301344,
+   "bytes": 96
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.3.weight",
+   "shape": [
+    192,
+    24,
+    1
+   ],
+   "part": 0,
+   "offset": 301440,
+   "bytes": 18432
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.3.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 319872,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.4.weight",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 320640,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.4.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 321408,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.1.dconv.layers.0.6.scale",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 322176,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.0.weight",
+   "shape": [
+    24,
+    96,
+    3
+   ],
+   "part": 0,
+   "offset": 322560,
+   "bytes": 27648
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.0.bias",
+   "shape": [
+    24
+   ],
+   "part": 0,
+   "offset": 350208,
+   "bytes": 96
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.1.weight",
+   "shape": [
+    24
+   ],
+   "part": 0,
+   "offset": 350304,
+   "bytes": 96
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.1.bias",
+   "shape": [
+    24
+   ],
+   "part": 0,
+   "offset": 350400,
+   "bytes": 96
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.3.weight",
+   "shape": [
+    192,
+    24,
+    1
+   ],
+   "part": 0,
+   "offset": 350496,
+   "bytes": 18432
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.3.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 368928,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.4.weight",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 369696,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.4.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 370464,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.1.dconv.layers.1.6.scale",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 371232,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.2.conv.weight",
+   "shape": [
+    192,
+    96,
+    8,
+    1
+   ],
+   "part": 0,
+   "offset": 371616,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.2.conv.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 961440,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.2.rewrite.weight",
+   "shape": [
+    384,
+    192,
+    1,
+    1
+   ],
+   "part": 0,
+   "offset": 962208,
+   "bytes": 294912
+  },
+  {
+   "name": "encoder.2.rewrite.bias",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 1257120,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.0.weight",
+   "shape": [
+    48,
+    192,
+    3
+   ],
+   "part": 0,
+   "offset": 1258656,
+   "bytes": 110592
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.0.bias",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 1369248,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.1.weight",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 1369440,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.1.bias",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 1369632,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.3.weight",
+   "shape": [
+    384,
+    48,
+    1
+   ],
+   "part": 0,
+   "offset": 1369824,
+   "bytes": 73728
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.3.bias",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 1443552,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.4.weight",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 1445088,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.4.bias",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 1446624,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.2.dconv.layers.0.6.scale",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 1448160,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.0.weight",
+   "shape": [
+    48,
+    192,
+    3
+   ],
+   "part": 0,
+   "offset": 1448928,
+   "bytes": 110592
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.0.bias",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 1559520,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.1.weight",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 1559712,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.1.bias",
+   "shape": [
+    48
+   ],
+   "part": 0,
+   "offset": 1559904,
+   "bytes": 192
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.3.weight",
+   "shape": [
+    384,
+    48,
+    1
+   ],
+   "part": 0,
+   "offset": 1560096,
+   "bytes": 73728
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.3.bias",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 1633824,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.4.weight",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 1635360,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.4.bias",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 1636896,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.2.dconv.layers.1.6.scale",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 1638432,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.3.conv.weight",
+   "shape": [
+    384,
+    192,
+    8,
+    1
+   ],
+   "part": 0,
+   "offset": 1639200,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.3.conv.bias",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 3998496,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.3.rewrite.weight",
+   "shape": [
+    768,
+    384,
+    1,
+    1
+   ],
+   "part": 0,
+   "offset": 4000032,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.3.rewrite.bias",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 5179680,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.0.weight",
+   "shape": [
+    96,
+    384,
+    3
+   ],
+   "part": 0,
+   "offset": 5182752,
+   "bytes": 442368
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.0.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 5625120,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.1.weight",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 5625504,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.1.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 5625888,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.3.weight",
+   "shape": [
+    768,
+    96,
+    1
+   ],
+   "part": 0,
+   "offset": 5626272,
+   "bytes": 294912
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.3.bias",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 5921184,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.4.weight",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 5924256,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.4.bias",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 5927328,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.3.dconv.layers.0.6.scale",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 5930400,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.0.weight",
+   "shape": [
+    96,
+    384,
+    3
+   ],
+   "part": 0,
+   "offset": 5931936,
+   "bytes": 442368
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.0.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 6374304,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.1.weight",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 6374688,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.1.bias",
+   "shape": [
+    96
+   ],
+   "part": 0,
+   "offset": 6375072,
+   "bytes": 384
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.3.weight",
+   "shape": [
+    768,
+    96,
+    1
+   ],
+   "part": 0,
+   "offset": 6375456,
+   "bytes": 294912
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.3.bias",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 6670368,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.4.weight",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 6673440,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.4.bias",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 6676512,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.3.dconv.layers.1.6.scale",
+   "shape": [
+    384
+   ],
+   "part": 0,
+   "offset": 6679584,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.4.conv.weight",
+   "shape": [
+    768,
+    384,
+    8,
+    1
+   ],
+   "part": 0,
+   "offset": 6681120,
+   "bytes": 9437184
+  },
+  {
+   "name": "encoder.4.conv.bias",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 16118304,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.norm1.weight",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 16121376,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.norm1.bias",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 16124448,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.rewrite.weight",
+   "shape": [
+    1536,
+    768,
+    1,
+    1
+   ],
+   "part": 0,
+   "offset": 16127520,
+   "bytes": 4718592
+  },
+  {
+   "name": "encoder.4.rewrite.bias",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 20846112,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.norm2.weight",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 20852256,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.norm2.bias",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 20858400,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.0.weight",
+   "shape": [
+    192,
+    768,
+    3
+   ],
+   "part": 0,
+   "offset": 20864544,
+   "bytes": 1769472
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.0.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 22634016,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.1.weight",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 22634784,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.1.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 22635552,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.weight_ih_l0",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 22636320,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.weight_hh_l0",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 23226144,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.bias_ih_l0",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 23815968,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.bias_hh_l0",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 23819040,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.weight_ih_l0_reverse",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 23822112,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.weight_hh_l0_reverse",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 24411936,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.bias_ih_l0_reverse",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 25001760,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.bias_hh_l0_reverse",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 25004832,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.weight_ih_l1",
+   "shape": [
+    768,
+    384
+   ],
+   "part": 0,
+   "offset": 25007904,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.weight_hh_l1",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 26187552,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.bias_ih_l1",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 26777376,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.bias_hh_l1",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 26780448,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.weight_ih_l1_reverse",
+   "shape": [
+    768,
+    384
+   ],
+   "part": 0,
+   "offset": 26783520,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.weight_hh_l1_reverse",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 27963168,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.bias_ih_l1_reverse",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 28552992,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.lstm.bias_hh_l1_reverse",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 28556064,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.linear.weight",
+   "shape": [
+    192,
+    384
+   ],
+   "part": 0,
+   "offset": 28559136,
+   "bytes": 294912
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.3.linear.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 28854048,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.content.weight",
+   "shape": [
+    192,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 28854816,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.content.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 29002272,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.query.weight",
+   "shape": [
+    192,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 29003040,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.query.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 29150496,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.key.weight",
+   "shape": [
+    192,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 29151264,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.key.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 29298720,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.query_decay.weight",
+   "shape": [
+    16,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 29299488,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.query_decay.bias",
+   "shape": [
+    16
+   ],
+   "part": 0,
+   "offset": 29311776,
+   "bytes": 64
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.proj.weight",
+   "shape": [
+    192,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 29311840,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.4.proj.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 29459296,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.5.weight",
+   "shape": [
+    1536,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 29460064,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.5.bias",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 30639712,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.6.weight",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 30645856,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.6.bias",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 30652000,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.dconv.layers.0.8.scale",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 30658144,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.0.weight",
+   "shape": [
+    192,
+    768,
+    3
+   ],
+   "part": 0,
+   "offset": 30661216,
+   "bytes": 1769472
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.0.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 32430688,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.1.weight",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 32431456,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.1.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 32432224,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.weight_ih_l0",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 32432992,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.weight_hh_l0",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 33022816,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.bias_ih_l0",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 33612640,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.bias_hh_l0",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 33615712,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.weight_ih_l0_reverse",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 33618784,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.weight_hh_l0_reverse",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 34208608,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.bias_ih_l0_reverse",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 34798432,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.bias_hh_l0_reverse",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 34801504,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.weight_ih_l1",
+   "shape": [
+    768,
+    384
+   ],
+   "part": 0,
+   "offset": 34804576,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.weight_hh_l1",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 35984224,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.bias_ih_l1",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 36574048,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.bias_hh_l1",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 36577120,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.weight_ih_l1_reverse",
+   "shape": [
+    768,
+    384
+   ],
+   "part": 0,
+   "offset": 36580192,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.weight_hh_l1_reverse",
+   "shape": [
+    768,
+    192
+   ],
+   "part": 0,
+   "offset": 37759840,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.bias_ih_l1_reverse",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 38349664,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.lstm.bias_hh_l1_reverse",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 38352736,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.linear.weight",
+   "shape": [
+    192,
+    384
+   ],
+   "part": 0,
+   "offset": 38355808,
+   "bytes": 294912
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.3.linear.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 38650720,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.content.weight",
+   "shape": [
+    192,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 38651488,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.content.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 38798944,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.query.weight",
+   "shape": [
+    192,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 38799712,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.query.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 38947168,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.key.weight",
+   "shape": [
+    192,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 38947936,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.key.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 39095392,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.query_decay.weight",
+   "shape": [
+    16,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 39096160,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.query_decay.bias",
+   "shape": [
+    16
+   ],
+   "part": 0,
+   "offset": 39108448,
+   "bytes": 64
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.proj.weight",
+   "shape": [
+    192,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 39108512,
+   "bytes": 147456
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.4.proj.bias",
+   "shape": [
+    192
+   ],
+   "part": 0,
+   "offset": 39255968,
+   "bytes": 768
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.5.weight",
+   "shape": [
+    1536,
+    192,
+    1
+   ],
+   "part": 0,
+   "offset": 39256736,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.5.bias",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 40436384,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.6.weight",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 40442528,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.6.bias",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 40448672,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.4.dconv.layers.1.8.scale",
+   "shape": [
+    768
+   ],
+   "part": 0,
+   "offset": 40454816,
+   "bytes": 3072
+  },
+  {
+   "name": "encoder.5.conv.weight",
+   "shape": [
+    1536,
+    768,
+    4
+   ],
+   "part": 0,
+   "offset": 40457888,
+   "bytes": 18874368
+  },
+  {
+   "name": "encoder.5.conv.bias",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 59332256,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.norm1.weight",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 59338400,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.norm1.bias",
+   "shape": [
+    1536
+   ],
+   "part": 0,
+   "offset": 59344544,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.rewrite.weight",
+   "shape": [
+    3072,
+    1536,
+    1
+   ],
+   "part": 0,
+   "offset": 59350688,
+   "bytes": 18874368
+  },
+  {
+   "name": "encoder.5.rewrite.bias",
+   "shape": [
+    3072
+   ],
+   "part": 0,
+   "offset": 78225056,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.norm2.weight",
+   "shape": [
+    3072
+   ],
+   "part": 0,
+   "offset": 78237344,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.norm2.bias",
+   "shape": [
+    3072
+   ],
+   "part": 0,
+   "offset": 78249632,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.0.weight",
+   "shape": [
+    384,
+    1536,
+    3
+   ],
+   "part": 1,
+   "offset": 0,
+   "bytes": 7077888
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.0.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 7077888,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.1.weight",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 7079424,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.1.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 7080960,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.weight_ih_l0",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 7082496,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.weight_hh_l0",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 9441792,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.bias_ih_l0",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 11801088,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.bias_hh_l0",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 11807232,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.weight_ih_l0_reverse",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 11813376,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.weight_hh_l0_reverse",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 14172672,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.bias_ih_l0_reverse",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 16531968,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.bias_hh_l0_reverse",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 16538112,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.weight_ih_l1",
+   "shape": [
+    1536,
+    768
+   ],
+   "part": 1,
+   "offset": 16544256,
+   "bytes": 4718592
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.weight_hh_l1",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 21262848,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.bias_ih_l1",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 23622144,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.bias_hh_l1",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 23628288,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.weight_ih_l1_reverse",
+   "shape": [
+    1536,
+    768
+   ],
+   "part": 1,
+   "offset": 23634432,
+   "bytes": 4718592
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.weight_hh_l1_reverse",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 28353024,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.bias_ih_l1_reverse",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 30712320,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.lstm.bias_hh_l1_reverse",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 30718464,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.linear.weight",
+   "shape": [
+    384,
+    768
+   ],
+   "part": 1,
+   "offset": 30724608,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.3.linear.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 31904256,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.content.weight",
+   "shape": [
+    384,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 31905792,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.content.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 32495616,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.query.weight",
+   "shape": [
+    384,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 32497152,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.query.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 33086976,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.key.weight",
+   "shape": [
+    384,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 33088512,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.key.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 33678336,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.query_decay.weight",
+   "shape": [
+    16,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 33679872,
+   "bytes": 24576
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.query_decay.bias",
+   "shape": [
+    16
+   ],
+   "part": 1,
+   "offset": 33704448,
+   "bytes": 64
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.proj.weight",
+   "shape": [
+    384,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 33704512,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.4.proj.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 34294336,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.5.weight",
+   "shape": [
+    3072,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 34295872,
+   "bytes": 4718592
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.5.bias",
+   "shape": [
+    3072
+   ],
+   "part": 1,
+   "offset": 39014464,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.6.weight",
+   "shape": [
+    3072
+   ],
+   "part": 1,
+   "offset": 39026752,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.6.bias",
+   "shape": [
+    3072
+   ],
+   "part": 1,
+   "offset": 39039040,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.dconv.layers.0.8.scale",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 39051328,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.0.weight",
+   "shape": [
+    384,
+    1536,
+    3
+   ],
+   "part": 1,
+   "offset": 39057472,
+   "bytes": 7077888
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.0.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 46135360,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.1.weight",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 46136896,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.1.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 46138432,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.weight_ih_l0",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 46139968,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.weight_hh_l0",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 48499264,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.bias_ih_l0",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 50858560,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.bias_hh_l0",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 50864704,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.weight_ih_l0_reverse",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 50870848,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.weight_hh_l0_reverse",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 53230144,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.bias_ih_l0_reverse",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 55589440,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.bias_hh_l0_reverse",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 55595584,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.weight_ih_l1",
+   "shape": [
+    1536,
+    768
+   ],
+   "part": 1,
+   "offset": 55601728,
+   "bytes": 4718592
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.weight_hh_l1",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 60320320,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.bias_ih_l1",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 62679616,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.bias_hh_l1",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 62685760,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.weight_ih_l1_reverse",
+   "shape": [
+    1536,
+    768
+   ],
+   "part": 1,
+   "offset": 62691904,
+   "bytes": 4718592
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.weight_hh_l1_reverse",
+   "shape": [
+    1536,
+    384
+   ],
+   "part": 1,
+   "offset": 67410496,
+   "bytes": 2359296
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.bias_ih_l1_reverse",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 69769792,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.lstm.bias_hh_l1_reverse",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 69775936,
+   "bytes": 6144
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.linear.weight",
+   "shape": [
+    384,
+    768
+   ],
+   "part": 1,
+   "offset": 69782080,
+   "bytes": 1179648
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.3.linear.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 70961728,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.content.weight",
+   "shape": [
+    384,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 70963264,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.content.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 71553088,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.query.weight",
+   "shape": [
+    384,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 71554624,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.query.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 72144448,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.key.weight",
+   "shape": [
+    384,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 72145984,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.key.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 72735808,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.query_decay.weight",
+   "shape": [
+    16,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 72737344,
+   "bytes": 24576
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.query_decay.bias",
+   "shape": [
+    16
+   ],
+   "part": 1,
+   "offset": 72761920,
+   "bytes": 64
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.proj.weight",
+   "shape": [
+    384,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 72761984,
+   "bytes": 589824
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.4.proj.bias",
+   "shape": [
+    384
+   ],
+   "part": 1,
+   "offset": 73351808,
+   "bytes": 1536
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.5.weight",
+   "shape": [
+    3072,
+    384,
+    1
+   ],
+   "part": 1,
+   "offset": 73353344,
+   "bytes": 4718592
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.5.bias",
+   "shape": [
+    3072
+   ],
+   "part": 1,
+   "offset": 78071936,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.6.weight",
+   "shape": [
+    3072
+   ],
+   "part": 1,
+   "offset": 78084224,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.6.bias",
+   "shape": [
+    3072
+   ],
+   "part": 1,
+   "offset": 78096512,
+   "bytes": 12288
+  },
+  {
+   "name": "encoder.5.dconv.layers.1.8.scale",
+   "shape": [
+    1536
+   ],
+   "part": 1,
+   "offset": 78108800,
+   "bytes": 6144
+  },
+  {
+   "name": "decoder.0.conv_tr.weight",
+   "shape": [
+    1536,
+    768,
+    4
+   ],
+   "part": 2,
+   "offset": 0,
+   "bytes": 18874368
+  },
+  {
+   "name": "decoder.0.conv_tr.bias",
+   "shape": [
+    768
+   ],
+   "part": 2,
+   "offset": 18874368,
+   "bytes": 3072
+  },
+  {
+   "name": "decoder.0.norm2.weight",
+   "shape": [
+    768
+   ],
+   "part": 2,
+   "offset": 18877440,
+   "bytes": 3072
+  },
+  {
+   "name": "decoder.0.norm2.bias",
+   "shape": [
+    768
+   ],
+   "part": 2,
+   "offset": 18880512,
+   "bytes": 3072
+  },
+  {
+   "name": "decoder.0.rewrite.weight",
+   "shape": [
+    3072,
+    1536,
+    3
+   ],
+   "part": 2,
+   "offset": 18883584,
+   "bytes": 56623104
+  },
+  {
+   "name": "decoder.0.rewrite.bias",
+   "shape": [
+    3072
+   ],
+   "part": 2,
+   "offset": 75506688,
+   "bytes": 12288
+  },
+  {
+   "name": "decoder.0.norm1.weight",
+   "shape": [
+    3072
+   ],
+   "part": 2,
+   "offset": 75518976,
+   "bytes": 12288
+  },
+  {
+   "name": "decoder.0.norm1.bias",
+   "shape": [
+    3072
+   ],
+   "part": 2,
+   "offset": 75531264,
+   "bytes": 12288
+  },
+  {
+   "name": "decoder.1.conv_tr.weight",
+   "shape": [
+    768,
+    384,
+    8,
+    1
+   ],
+   "part": 3,
+   "offset": 0,
+   "bytes": 9437184
+  },
+  {
+   "name": "decoder.1.conv_tr.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 9437184,
+   "bytes": 1536
+  },
+  {
+   "name": "decoder.1.norm2.weight",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 9438720,
+   "bytes": 1536
+  },
+  {
+   "name": "decoder.1.norm2.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 9440256,
+   "bytes": 1536
+  },
+  {
+   "name": "decoder.1.rewrite.weight",
+   "shape": [
+    1536,
+    768,
+    3,
+    3
+   ],
+   "part": 3,
+   "offset": 9441792,
+   "bytes": 42467328
+  },
+  {
+   "name": "decoder.1.rewrite.bias",
+   "shape": [
+    1536
+   ],
+   "part": 3,
+   "offset": 51909120,
+   "bytes": 6144
+  },
+  {
+   "name": "decoder.1.norm1.weight",
+   "shape": [
+    1536
+   ],
+   "part": 3,
+   "offset": 51915264,
+   "bytes": 6144
+  },
+  {
+   "name": "decoder.1.norm1.bias",
+   "shape": [
+    1536
+   ],
+   "part": 3,
+   "offset": 51921408,
+   "bytes": 6144
+  },
+  {
+   "name": "decoder.2.conv_tr.weight",
+   "shape": [
+    384,
+    192,
+    8,
+    1
+   ],
+   "part": 3,
+   "offset": 51927552,
+   "bytes": 2359296
+  },
+  {
+   "name": "decoder.2.conv_tr.bias",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 54286848,
+   "bytes": 768
+  },
+  {
+   "name": "decoder.2.rewrite.weight",
+   "shape": [
+    768,
+    384,
+    3,
+    3
+   ],
+   "part": 3,
+   "offset": 54287616,
+   "bytes": 10616832
+  },
+  {
+   "name": "decoder.2.rewrite.bias",
+   "shape": [
+    768
+   ],
+   "part": 3,
+   "offset": 64904448,
+   "bytes": 3072
+  },
+  {
+   "name": "decoder.3.conv_tr.weight",
+   "shape": [
+    192,
+    96,
+    8,
+    1
+   ],
+   "part": 3,
+   "offset": 64907520,
+   "bytes": 589824
+  },
+  {
+   "name": "decoder.3.conv_tr.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 65497344,
+   "bytes": 384
+  },
+  {
+   "name": "decoder.3.rewrite.weight",
+   "shape": [
+    384,
+    192,
+    3,
+    3
+   ],
+   "part": 3,
+   "offset": 65497728,
+   "bytes": 2654208
+  },
+  {
+   "name": "decoder.3.rewrite.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 68151936,
+   "bytes": 1536
+  },
+  {
+   "name": "decoder.4.conv_tr.weight",
+   "shape": [
+    96,
+    48,
+    8,
+    1
+   ],
+   "part": 3,
+   "offset": 68153472,
+   "bytes": 147456
+  },
+  {
+   "name": "decoder.4.conv_tr.bias",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 68300928,
+   "bytes": 192
+  },
+  {
+   "name": "decoder.4.rewrite.weight",
+   "shape": [
+    192,
+    96,
+    3,
+    3
+   ],
+   "part": 3,
+   "offset": 68301120,
+   "bytes": 663552
+  },
+  {
+   "name": "decoder.4.rewrite.bias",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 68964672,
+   "bytes": 768
+  },
+  {
+   "name": "decoder.5.conv_tr.weight",
+   "shape": [
+    48,
+    8,
+    8,
+    1
+   ],
+   "part": 3,
+   "offset": 68965440,
+   "bytes": 12288
+  },
+  {
+   "name": "decoder.5.conv_tr.bias",
+   "shape": [
+    8
+   ],
+   "part": 3,
+   "offset": 68977728,
+   "bytes": 32
+  },
+  {
+   "name": "decoder.5.rewrite.weight",
+   "shape": [
+    96,
+    48,
+    3,
+    3
+   ],
+   "part": 3,
+   "offset": 68977760,
+   "bytes": 165888
+  },
+  {
+   "name": "decoder.5.rewrite.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69143648,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.0.conv.weight",
+   "shape": [
+    48,
+    2,
+    8
+   ],
+   "part": 3,
+   "offset": 69144032,
+   "bytes": 3072
+  },
+  {
+   "name": "tencoder.0.conv.bias",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 69147104,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.0.rewrite.weight",
+   "shape": [
+    96,
+    48,
+    1
+   ],
+   "part": 3,
+   "offset": 69147296,
+   "bytes": 18432
+  },
+  {
+   "name": "tencoder.0.rewrite.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69165728,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.0.weight",
+   "shape": [
+    12,
+    48,
+    3
+   ],
+   "part": 3,
+   "offset": 69166112,
+   "bytes": 6912
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.0.bias",
+   "shape": [
+    12
+   ],
+   "part": 3,
+   "offset": 69173024,
+   "bytes": 48
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.1.weight",
+   "shape": [
+    12
+   ],
+   "part": 3,
+   "offset": 69173072,
+   "bytes": 48
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.1.bias",
+   "shape": [
+    12
+   ],
+   "part": 3,
+   "offset": 69173120,
+   "bytes": 48
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.3.weight",
+   "shape": [
+    96,
+    12,
+    1
+   ],
+   "part": 3,
+   "offset": 69173168,
+   "bytes": 4608
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.3.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69177776,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.4.weight",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69178160,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.4.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69178544,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.0.dconv.layers.0.6.scale",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 69178928,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.0.weight",
+   "shape": [
+    12,
+    48,
+    3
+   ],
+   "part": 3,
+   "offset": 69179120,
+   "bytes": 6912
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.0.bias",
+   "shape": [
+    12
+   ],
+   "part": 3,
+   "offset": 69186032,
+   "bytes": 48
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.1.weight",
+   "shape": [
+    12
+   ],
+   "part": 3,
+   "offset": 69186080,
+   "bytes": 48
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.1.bias",
+   "shape": [
+    12
+   ],
+   "part": 3,
+   "offset": 69186128,
+   "bytes": 48
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.3.weight",
+   "shape": [
+    96,
+    12,
+    1
+   ],
+   "part": 3,
+   "offset": 69186176,
+   "bytes": 4608
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.3.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69190784,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.4.weight",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69191168,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.4.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69191552,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.0.dconv.layers.1.6.scale",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 69191936,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.1.conv.weight",
+   "shape": [
+    96,
+    48,
+    8
+   ],
+   "part": 3,
+   "offset": 69192128,
+   "bytes": 147456
+  },
+  {
+   "name": "tencoder.1.conv.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69339584,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.1.rewrite.weight",
+   "shape": [
+    192,
+    96,
+    1
+   ],
+   "part": 3,
+   "offset": 69339968,
+   "bytes": 73728
+  },
+  {
+   "name": "tencoder.1.rewrite.bias",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 69413696,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.0.weight",
+   "shape": [
+    24,
+    96,
+    3
+   ],
+   "part": 3,
+   "offset": 69414464,
+   "bytes": 27648
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.0.bias",
+   "shape": [
+    24
+   ],
+   "part": 3,
+   "offset": 69442112,
+   "bytes": 96
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.1.weight",
+   "shape": [
+    24
+   ],
+   "part": 3,
+   "offset": 69442208,
+   "bytes": 96
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.1.bias",
+   "shape": [
+    24
+   ],
+   "part": 3,
+   "offset": 69442304,
+   "bytes": 96
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.3.weight",
+   "shape": [
+    192,
+    24,
+    1
+   ],
+   "part": 3,
+   "offset": 69442400,
+   "bytes": 18432
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.3.bias",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 69460832,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.4.weight",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 69461600,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.4.bias",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 69462368,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.1.dconv.layers.0.6.scale",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69463136,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.0.weight",
+   "shape": [
+    24,
+    96,
+    3
+   ],
+   "part": 3,
+   "offset": 69463520,
+   "bytes": 27648
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.0.bias",
+   "shape": [
+    24
+   ],
+   "part": 3,
+   "offset": 69491168,
+   "bytes": 96
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.1.weight",
+   "shape": [
+    24
+   ],
+   "part": 3,
+   "offset": 69491264,
+   "bytes": 96
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.1.bias",
+   "shape": [
+    24
+   ],
+   "part": 3,
+   "offset": 69491360,
+   "bytes": 96
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.3.weight",
+   "shape": [
+    192,
+    24,
+    1
+   ],
+   "part": 3,
+   "offset": 69491456,
+   "bytes": 18432
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.3.bias",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 69509888,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.4.weight",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 69510656,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.4.bias",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 69511424,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.1.dconv.layers.1.6.scale",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 69512192,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.2.conv.weight",
+   "shape": [
+    192,
+    96,
+    8
+   ],
+   "part": 3,
+   "offset": 69512576,
+   "bytes": 589824
+  },
+  {
+   "name": "tencoder.2.conv.bias",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 70102400,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.2.rewrite.weight",
+   "shape": [
+    384,
+    192,
+    1
+   ],
+   "part": 3,
+   "offset": 70103168,
+   "bytes": 294912
+  },
+  {
+   "name": "tencoder.2.rewrite.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 70398080,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.0.weight",
+   "shape": [
+    48,
+    192,
+    3
+   ],
+   "part": 3,
+   "offset": 70399616,
+   "bytes": 110592
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.0.bias",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 70510208,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.1.weight",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 70510400,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.1.bias",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 70510592,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.3.weight",
+   "shape": [
+    384,
+    48,
+    1
+   ],
+   "part": 3,
+   "offset": 70510784,
+   "bytes": 73728
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.3.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 70584512,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.4.weight",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 70586048,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.4.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 70587584,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.2.dconv.layers.0.6.scale",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 70589120,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.0.weight",
+   "shape": [
+    48,
+    192,
+    3
+   ],
+   "part": 3,
+   "offset": 70589888,
+   "bytes": 110592
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.0.bias",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 70700480,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.1.weight",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 70700672,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.1.bias",
+   "shape": [
+    48
+   ],
+   "part": 3,
+   "offset": 70700864,
+   "bytes": 192
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.3.weight",
+   "shape": [
+    384,
+    48,
+    1
+   ],
+   "part": 3,
+   "offset": 70701056,
+   "bytes": 73728
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.3.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 70774784,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.4.weight",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 70776320,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.4.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 70777856,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.2.dconv.layers.1.6.scale",
+   "shape": [
+    192
+   ],
+   "part": 3,
+   "offset": 70779392,
+   "bytes": 768
+  },
+  {
+   "name": "tencoder.3.conv.weight",
+   "shape": [
+    384,
+    192,
+    8
+   ],
+   "part": 3,
+   "offset": 70780160,
+   "bytes": 2359296
+  },
+  {
+   "name": "tencoder.3.conv.bias",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 73139456,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.3.rewrite.weight",
+   "shape": [
+    768,
+    384,
+    1
+   ],
+   "part": 3,
+   "offset": 73140992,
+   "bytes": 1179648
+  },
+  {
+   "name": "tencoder.3.rewrite.bias",
+   "shape": [
+    768
+   ],
+   "part": 3,
+   "offset": 74320640,
+   "bytes": 3072
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.0.weight",
+   "shape": [
+    96,
+    384,
+    3
+   ],
+   "part": 3,
+   "offset": 74323712,
+   "bytes": 442368
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.0.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 74766080,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.1.weight",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 74766464,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.1.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 74766848,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.3.weight",
+   "shape": [
+    768,
+    96,
+    1
+   ],
+   "part": 3,
+   "offset": 74767232,
+   "bytes": 294912
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.3.bias",
+   "shape": [
+    768
+   ],
+   "part": 3,
+   "offset": 75062144,
+   "bytes": 3072
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.4.weight",
+   "shape": [
+    768
+   ],
+   "part": 3,
+   "offset": 75065216,
+   "bytes": 3072
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.4.bias",
+   "shape": [
+    768
+   ],
+   "part": 3,
+   "offset": 75068288,
+   "bytes": 3072
+  },
+  {
+   "name": "tencoder.3.dconv.layers.0.6.scale",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 75071360,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.0.weight",
+   "shape": [
+    96,
+    384,
+    3
+   ],
+   "part": 3,
+   "offset": 75072896,
+   "bytes": 442368
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.0.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 75515264,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.1.weight",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 75515648,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.1.bias",
+   "shape": [
+    96
+   ],
+   "part": 3,
+   "offset": 75516032,
+   "bytes": 384
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.3.weight",
+   "shape": [
+    768,
+    96,
+    1
+   ],
+   "part": 3,
+   "offset": 75516416,
+   "bytes": 294912
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.3.bias",
+   "shape": [
+    768
+   ],
+   "part": 3,
+   "offset": 75811328,
+   "bytes": 3072
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.4.weight",
+   "shape": [
+    768
+   ],
+   "part": 3,
+   "offset": 75814400,
+   "bytes": 3072
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.4.bias",
+   "shape": [
+    768
+   ],
+   "part": 3,
+   "offset": 75817472,
+   "bytes": 3072
+  },
+  {
+   "name": "tencoder.3.dconv.layers.1.6.scale",
+   "shape": [
+    384
+   ],
+   "part": 3,
+   "offset": 75820544,
+   "bytes": 1536
+  },
+  {
+   "name": "tencoder.4.conv.weight",
+   "shape": [
+    768,
+    384,
+    8
+   ],
+   "part": 4,
+   "offset": 0,
+   "bytes": 9437184
+  },
+  {
+   "name": "tencoder.4.conv.bias",
+   "shape": [
+    768
+   ],
+   "part": 4,
+   "offset": 9437184,
+   "bytes": 3072
+  },
+  {
+   "name": "tdecoder.0.conv_tr.weight",
+   "shape": [
+    768,
+    384,
+    8
+   ],
+   "part": 4,
+   "offset": 9440256,
+   "bytes": 9437184
+  },
+  {
+   "name": "tdecoder.0.conv_tr.bias",
+   "shape": [
+    384
+   ],
+   "part": 4,
+   "offset": 18877440,
+   "bytes": 1536
+  },
+  {
+   "name": "tdecoder.0.norm2.weight",
+   "shape": [
+    384
+   ],
+   "part": 4,
+   "offset": 18878976,
+   "bytes": 1536
+  },
+  {
+   "name": "tdecoder.0.norm2.bias",
+   "shape": [
+    384
+   ],
+   "part": 4,
+   "offset": 18880512,
+   "bytes": 1536
+  },
+  {
+   "name": "tdecoder.1.conv_tr.weight",
+   "shape": [
+    384,
+    192,
+    8
+   ],
+   "part": 4,
+   "offset": 18882048,
+   "bytes": 2359296
+  },
+  {
+   "name": "tdecoder.1.conv_tr.bias",
+   "shape": [
+    192
+   ],
+   "part": 4,
+   "offset": 21241344,
+   "bytes": 768
+  },
+  {
+   "name": "tdecoder.1.rewrite.weight",
+   "shape": [
+    768,
+    384,
+    3
+   ],
+   "part": 4,
+   "offset": 21242112,
+   "bytes": 3538944
+  },
+  {
+   "name": "tdecoder.1.rewrite.bias",
+   "shape": [
+    768
+   ],
+   "part": 4,
+   "offset": 24781056,
+   "bytes": 3072
+  },
+  {
+   "name": "tdecoder.2.conv_tr.weight",
+   "shape": [
+    192,
+    96,
+    8
+   ],
+   "part": 4,
+   "offset": 24784128,
+   "bytes": 589824
+  },
+  {
+   "name": "tdecoder.2.conv_tr.bias",
+   "shape": [
+    96
+   ],
+   "part": 4,
+   "offset": 25373952,
+   "bytes": 384
+  },
+  {
+   "name": "tdecoder.2.rewrite.weight",
+   "shape": [
+    384,
+    192,
+    3
+   ],
+   "part": 4,
+   "offset": 25374336,
+   "bytes": 884736
+  },
+  {
+   "name": "tdecoder.2.rewrite.bias",
+   "shape": [
+    384
+   ],
+   "part": 4,
+   "offset": 26259072,
+   "bytes": 1536
+  },
+  {
+   "name": "tdecoder.3.conv_tr.weight",
+   "shape": [
+    96,
+    48,
+    8
+   ],
+   "part": 4,
+   "offset": 26260608,
+   "bytes": 147456
+  },
+  {
+   "name": "tdecoder.3.conv_tr.bias",
+   "shape": [
+    48
+   ],
+   "part": 4,
+   "offset": 26408064,
+   "bytes": 192
+  },
+  {
+   "name": "tdecoder.3.rewrite.weight",
+   "shape": [
+    192,
+    96,
+    3
+   ],
+   "part": 4,
+   "offset": 26408256,
+   "bytes": 221184
+  },
+  {
+   "name": "tdecoder.3.rewrite.bias",
+   "shape": [
+    192
+   ],
+   "part": 4,
+   "offset": 26629440,
+   "bytes": 768
+  },
+  {
+   "name": "tdecoder.4.conv_tr.weight",
+   "shape": [
+    48,
+    4,
+    8
+   ],
+   "part": 4,
+   "offset": 26630208,
+   "bytes": 6144
+  },
+  {
+   "name": "tdecoder.4.conv_tr.bias",
+   "shape": [
+    4
+   ],
+   "part": 4,
+   "offset": 26636352,
+   "bytes": 16
+  },
+  {
+   "name": "tdecoder.4.rewrite.weight",
+   "shape": [
+    96,
+    48,
+    3
+   ],
+   "part": 4,
+   "offset": 26636368,
+   "bytes": 55296
+  },
+  {
+   "name": "tdecoder.4.rewrite.bias",
+   "shape": [
+    96
+   ],
+   "part": 4,
+   "offset": 26691664,
+   "bytes": 384
+  },
+  {
+   "name": "freq_emb.embedding.weight",
+   "shape": [
+    512,
+    48
+   ],
+   "part": 4,
+   "offset": 26692048,
+   "bytes": 98304
+  }
+ ],
+ "note": "Raw little-endian float32, tensor-major, in the listed order."
+}
