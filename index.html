@@ -89,26 +89,27 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
   <h2>2 &middot; Model</h2>
   <div class="models">
     <label class="m on"><input type="radio" name="model" value="hdmc-student" checked>
-      <b>HDMC student</b> <span class="hint">&middot; 4.2 MB</span>
-      <div class="d">2-layer LSTM, 1.9 M params per stem, distilled from HDMC.<br>
-      <b>3.52 dB</b> SI-SDR &mdash; best student, default.</div></label>
+      <b>KD (HDMC)</b> <span class="hint">&middot; 4.2 MB</span>
+      <div class="d">Knowledge distillation: 2-layer LSTM student, 1.9 M params per stem,
+      distilled from HDMC.<br><b>3.52 dB</b> SI-SDR &mdash; best small model, default.</div></label>
     <label class="m"><input type="radio" name="model" value="student">
-      <b>UMX20 student</b> <span class="hint">&middot; 4.1 MB</span>
-      <div class="d">2-layer LSTM, 1.9 M params per stem, distilled from UMX20.<br>
-      <b>3.50 dB</b> SI-SDR &mdash; 0.02 dB behind HDMC.</div></label>
+      <b>KD (UMX20)</b> <span class="hint">&middot; 4.1 MB</span>
+      <div class="d">The same student architecture distilled from UMX20 instead.
+      <br><b>3.50 dB</b> SI-SDR &mdash; 0.02 dB behind KD (HDMC), i.e. the teacher barely mattered.</div></label>
     <label class="m"><input type="radio" name="model" value="umx">
-      <b>UMX20 edge</b> <span class="hint">&middot; 15.3 MB</span>
-      <div class="d">3-layer LSTM, 7.3 M params per stem, dead rows pruned.<br>
-      <b>3.83 dB</b> SI-SDR &mdash; best selectable quality, but ~3&times; slower.</div></label>
-    <label class="m"><input type="radio" name="model" value="umx-fp32">
-      <b>UMX20 fp32</b> <span class="hint">&middot; 60.2 MB</span>
-      <div class="d">Unquantised reference weights, dead rows pruned. Same quality as UMX20
-      edge (<b>3.83 dB</b>) but an <b>80 MB download</b> and a slow first run &mdash; desktop only,
-      included to show what quantisation buys.</div></label>
+      <b>UMX20 INT8 + Pruning</b> <span class="hint">&middot; 15.3 MB</span>
+      <div class="d">Quantisation to int8 with per-channel scales, plus dead-row pruning.
+      <br><b>3.83 dB</b> SI-SDR &mdash; best selectable quality, about 3&times; slower than the students.</div></label>
     <label class="m"><input type="radio" name="model" value="umx-base">
-      <b>UMX20 base</b> <span class="hint">&middot; 16.6 MB</span>
-      <div class="d">Unpruned, 8.3 M params per stem. <b>Sounds identical</b> to UMX20 edge
-      &mdash; pruning is exact. Included only to show the size difference.</div></label>
+      <b>UMX20 INT8</b> <span class="hint">&middot; 16.6 MB</span>
+      <div class="d">Quantisation only, no pruning: 8.3 M params per stem at int8.
+      <br><b>Sounds identical</b> to UMX20 INT8 + Pruning, because the removed rows were
+      numerically dead.</div></label>
+    <label class="m"><input type="radio" name="model" value="umx-fp32">
+      <b>UMX20 FP32</b> <span class="hint">&middot; 60.2 MB</span>
+      <div class="d">No quantisation: unmodified float32 weights, dead rows removed.
+      <br><b>3.83 dB</b> SI-SDR, an <b>80 MB download</b> and the slowest option &mdash;
+      here to show what quantisation buys.</div></label>
   </div>
   <div class="hint" style="margin-top:10px">SI-SDR measured on 16 held-out piano-concerto
   excerpts against ground-truth stems. Higher is better.</div>
@@ -188,21 +189,21 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
           <th style="text-align:right">SI-SDR</th></tr>
     </thead>
     <tbody>
-      <tr><td>base (fp32)</td><td class="n">71.2 MB</td><td class="n">3.78</td>
+      <tr><td>UMX20 fp32</td><td class="n">71.2 MB</td><td class="n">3.78</td>
           <td class="n">334.7 MB</td><td class="n">5.30</td></tr>
-      <tr><td>+ int8<br><span class="yes">UMX20 base</span></td>
+      <tr><td>+ int8<br><span class="yes">UMX20 INT8</span></td>
           <td class="n">18.0 MB</td><td class="n">3.83</td>
           <td class="n">84.6 MB</td><td class="n">5.28</td></tr>
-      <tr><td>+ pruned + int8<br><span class="yes">UMX20 edge</span></td>
+      <tr><td>+ pruned + int8<br><span class="yes">UMX20 INT8 + Pruning</span></td>
           <td class="n">15.3 MB</td><td class="n">3.83</td>
           <td class="n">&mdash;</td><td class="n"><span class="no">none</span></td></tr>
-      <tr><td>student<br><span class="yes">Student · HDMC student</span></td>
+      <tr><td>KD<br><span class="yes">KD (UMX20) · KD (HDMC)</span></td>
           <td class="n">15.7 MB</td><td class="n">3.50</td>
           <td class="n">15.9 MB</td><td class="n">3.52</td></tr>
-      <tr><td>student + int8<br><span class="yes">Student · HDMC student</span></td>
+      <tr><td>KD + int8<br><span class="yes">KD (UMX20) · KD (HDMC)</span></td>
           <td class="n">4.1 MB</td><td class="n">3.50</td>
           <td class="n">4.2 MB</td><td class="n">3.52</td></tr>
-      <tr><td>student + pruned + int8</td>
+      <tr><td>KD + pruned + int8</td>
           <td class="n">4.1 MB</td><td class="n">3.50</td>
           <td class="n">4.2 MB</td><td class="n">3.52</td></tr>
     </tbody>
@@ -681,11 +682,11 @@ const $ = (id) => document.getElementById(id);
 let audio = null, dur = 0;
 const seps = {};      // model name -> Separator
 const MODELS = {
-  'student':      {label:'UMX20 student',            weights:'4.1 MB', download:'5.4 MB'},
-  'hdmc-student': {label:'HDMC student',            weights:'4.2 MB', download:'5.5 MB'},
-  'umx':          {label:'UMX20 edge (pruned)',     weights:'15.3 MB', download:'20.4 MB'},
-  'umx-fp32':     {label:'UMX20 fp32 (reference)',  weights:'60.2 MB', download:'80.4 MB'},
-  'umx-base':     {label:'UMX20 base (unpruned)',   weights:'16.6 MB', download:'22.6 MB'},
+  'student':      {label:'KD (UMX20)',              weights:'4.1 MB', download:'5.4 MB'},
+  'hdmc-student': {label:'KD (HDMC)',               weights:'4.2 MB', download:'5.5 MB'},
+  'umx':          {label:'UMX20 INT8 + Pruning',    weights:'15.3 MB', download:'20.4 MB'},
+  'umx-fp32':     {label:'UMX20 FP32',              weights:'60.2 MB', download:'80.4 MB'},
+  'umx-base':     {label:'UMX20 INT8',              weights:'16.6 MB', download:'22.6 MB'},
 };
 
 function b64buf(b64){const b=atob(b64),n=b.length,u=new Uint8Array(n);
