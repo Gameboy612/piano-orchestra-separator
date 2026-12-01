@@ -39,8 +39,10 @@ the median real-time factor and SI-SDR. <a href="./">&larr; back to the separato
   <button id="stop" disabled>Stop</button>
 </div>
 <div class="sub" style="margin-top:10px">
-The clip is built by concatenating held-out PCD excerpts that ship with their ground-truth stems,
-so SI-SDR is computed against real references rather than against the mixture.
+The clip is built by concatenating **Beethoven** excerpts from the held-out PCD split that ship with
+their ground-truth stems, so SI-SDR is measured against real references rather than estimated. Four
+excerpts are used (Op.19 mm.117–124, Op.15 mm.118–125, Op.37 mm.148–154, Op.15 mm.295–302), cycled
+if the requested clip is longer than 48 s.
 <div class="warn" style="margin-top:6px" id="est">
 Warning: at RTF ≈ 2 this is roughly one hour for all five models. Untick the slow ones, or lower
 the repetitions, if you only need a rough number.</div>
@@ -79,10 +81,13 @@ const MODELS = [
   {name:'umx-base',     label:'UMX20 INT8',           mb:'16.6 MB'},
   {name:'umx-fp32',     label:'UMX20 FP32',           mb:'60.2 MB'},
 ];
+// Beethoven only: four different textures from two sonatas plus two concertos.
+// A 30 s clip takes the first 2.5 excerpts, cycling if a longer clip is requested.
 const EXCERPTS = [
-  '2-Bach_BWV1056-01-mm001-008_YO-V1',
   '2-Beethoven_Op019-01-mm117-124_ES-V1',
-  '2-Mozart_KV414-01-mm180-186_YO',
+  '2-Beethoven_Op015-01-mm118-125_MM',
+  '2-Beethoven_Op037-01-mm148-154_ES-V1',
+  '2-Beethoven_Op015-01-mm295-302_MM',
 ];
 const $ = (id) => document.getElementById(id);
 const sr = 44100;                      // the engine is fixed at 44.1 kHz
