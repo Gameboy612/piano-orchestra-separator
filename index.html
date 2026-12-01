@@ -100,6 +100,11 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
       <b>UMX20 edge</b> <span class="hint">&middot; 15.3 MB</span>
       <div class="d">3-layer LSTM, 7.3 M params per stem, dead rows pruned.<br>
       <b>3.83 dB</b> SI-SDR &mdash; best selectable quality, but ~3&times; slower.</div></label>
+    <label class="m"><input type="radio" name="model" value="umx-fp32">
+      <b>UMX20 fp32</b> <span class="hint">&middot; 60.2 MB</span>
+      <div class="d">Unquantised reference weights, dead rows pruned. Same quality as UMX20
+      edge (<b>3.83 dB</b>) but an <b>80 MB download</b> and a slow first run &mdash; desktop only,
+      included to show what quantisation buys.</div></label>
     <label class="m"><input type="radio" name="model" value="umx-base">
       <b>UMX20 base</b> <span class="hint">&middot; 16.6 MB</span>
       <div class="d">Unpruned, 8.3 M params per stem. <b>Sounds identical</b> to UMX20 edge
@@ -247,6 +252,14 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
   const i8 = (s) => new Int8Array(b64bytes(s).buffer);
   const f32 = (s) => new Float32Array(b64bytes(s).buffer);
   const i32 = (s) => new Int32Array(b64bytes(s).buffer);
+  // weights arrive either as int8 + per-row scale ("q"/"s") or as plain fp32 ("f")
+  const ones = (k) => { const a = new Float32Array(k || 1); a.fill(1); return a; };
+  // legacy int8 payloads pass a bare base64 string plus a separate scale string for LSTM
+  // weights; the fp32 export passes {f, k}; fc layers are objects in both formats.
+  const wdec = (d, sc) => typeof d === 'string'
+      ? { q: i8(d), s: f32(sc) }
+      : (d.f ? { q: f32(d.f), s: ones(d.k), k: d.k, n: d.n }
+             : { q: i8(d.q), s: f32(d.s), k: d.k, n: d.n });
 
   // ---------------------------------------------------------------- FFT
   function FFT(n) {
@@ -345,13 +358,13 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
 
   class Net {
     constructor(d) {
-      this.fc1 = { q: i8(d.fc1.q), s: f32(d.fc1.s), k: d.fc1.k, n: d.fc1.n };
+      this.fc1 = wdec(d.fc1);
       this.fc1b = f32(d.fc1_b);
-      this.fc2 = { q: i8(d.fc2.q), s: f32(d.fc2.s), k: d.fc2.k, n: d.fc2.n };
+      this.fc2 = wdec(d.fc2);
       this.fc2b = f32(d.fc2_b);
-      this.fc3 = { q: i8(d.fc3.q), s: f32(d.fc3.s), k: d.fc3.k, n: d.fc3.n };
+      this.fc3 = wdec(d.fc3);
       this.lstm = d.lstm.map((l) => ({
-        wih: { q: i8(l.wih), s: f32(l.sih) }, whh: { q: i8(l.whh), s: f32(l.shh) },
+        wih: wdec(l.wih, l.sih), whh: wdec(l.whh, l.shh),
         bih: f32(l.bih), bhh: f32(l.bhh),
       }));
       this.inMean = f32(d.input_mean);
@@ -671,6 +684,7 @@ const MODELS = {
   'student':      {label:'UMX20 student',            weights:'4.1 MB', download:'5.4 MB'},
   'hdmc-student': {label:'HDMC student',            weights:'4.2 MB', download:'5.5 MB'},
   'umx':          {label:'UMX20 edge (pruned)',     weights:'15.3 MB', download:'20.4 MB'},
+  'umx-fp32':     {label:'UMX20 fp32 (reference)',  weights:'60.2 MB', download:'80.4 MB'},
   'umx-base':     {label:'UMX20 base (unpruned)',   weights:'16.6 MB', download:'22.6 MB'},
 };
 
