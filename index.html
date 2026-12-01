@@ -184,7 +184,8 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
   <table class="mx">
     <thead>
       <tr><th>build</th><th colspan="2" style="text-align:center">UMX20</th>
-          <th colspan="2" style="text-align:center">HDMC</th></tr>
+          <th colspan="2" style="text-align:center">HDMC<br>
+              <span style="font-weight:400;font-size:11px">measured, not runnable here</span></th></tr>
       <tr class="grp2"><th></th><th style="text-align:right">size</th>
           <th style="text-align:right">SI-SDR</th><th style="text-align:right">size</th>
           <th style="text-align:right">SI-SDR</th></tr>
@@ -210,6 +211,12 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
     </tbody>
   </table>
   <div class="hint" style="margin-top:9px">
+    <b>HDMC cannot run on this page.</b> The inference engine implements Open-Unmix only; HDMC is a
+    convolutional + transformer model, so it would need a separate port, and its weights are
+    334.7 MB in fp32 (446 MB as a browser download) and 84.6 MB at int8. Its dead-row pruning is
+    also unavailable: HDMC has no subnormal weights, so nothing can be deleted for free. The
+    HDMC numbers above come from the Python evaluation, and <b>KD (HDMC)</b> is the HDMC-derived
+    model that <i>is</i> deployable.<br><br>
     Sizes are the model weights for <b>both stems</b>; the browser download is ~1.33&times; larger
     because weights ship as base64. SI-SDR on 16 held-out excerpts.
     <br><br><b>Why the gaps:</b> the engine ships int8 weights only, so fp32 builds are listed for
