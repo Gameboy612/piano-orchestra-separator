@@ -148,6 +148,7 @@ table.mx tr.grp2 th{background:#1e222a;padding-top:5px;padding-bottom:5px}
   <table class="kv">
     <tr><td>Model</td><td id="r-model">-</td></tr>
     <tr><td>Model size</td><td id="r-size">-</td></tr>
+    <tr><td>Model load</td><td id="r-load">-</td></tr>
     <tr><td>Re-separation</td><td id="r-rounds">-</td></tr>
     <tr><td>Realtime factor</td><td id="r-rtf">-</td></tr>
     <tr><td>Speed</td><td id="r-speed">-</td></tr>
@@ -799,8 +800,10 @@ $('go').onclick = async () => {
   await new Promise(r=>setTimeout(r,40));
 
   let sep;
+  const tLoad = performance.now();
   try { sep = await getSep(name); }
   catch(err){ $('status').textContent = err.message; $('go').disabled=false; return; }
+  const loadS = (performance.now() - tLoad) / 1000;
 
   const s0 = Math.floor(a*44100), s1 = Math.floor(b*44100);
   const mix = { left: audio.L.subarray(s0,s1), right: audio.R.subarray(s0,s1) };
@@ -820,7 +823,9 @@ $('go').onclick = async () => {
   $('r-model').textContent = MODELS[name].label;
   $('r-size').textContent = MODELS[name].weights + ' (' + MODELS[name].download + ' download)';
   $('r-rounds').textContent = rounds + '× (' + out.passes + ' passes)';
-  $('r-rtf').textContent = rtf.toFixed(2);
+  $('r-load').textContent = (loadS < 0.05 ? 'cached (model already loaded)' :
+      loadS.toFixed(2) + ' s download + parse \u2014 not counted in the RTF');
+  $('r-rtf').textContent = rtf.toFixed(2) + ' (inference only)';
   $('r-speed').textContent = rtf<1 ? (1/rtf).toFixed(1)+'x faster than realtime'
                                    : rtf.toFixed(1)+'x slower than realtime';
   $('r-secs').textContent = dt.toFixed(2)+' s for '+len.toFixed(1)+' s audio';
