@@ -96,11 +96,16 @@ let stopFlag = false;
 // ---------------------------------------------------------------- clip building
 async function decodeUrl(url) {
   const buf = await (await fetch(url)).arrayBuffer();
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  // Decode at 44.1 kHz, exactly like the demo page. A default AudioContext uses the
+  // device rate (often 48 kHz), which would feed the 44.1 kHz engine audio that is
+  // pitched up by ~9 % — that silently invalidated an earlier version of this page.
+  const ctx = new OfflineAudioContext(2, 44100, 44100);
   const ab = await ctx.decodeAudioData(buf);
-  await ctx.close();
+  if (Math.abs(ab.sampleRate - sr) > 1) {
+    throw new Error(`decoded at ${ab.sampleRate} Hz, engine needs ${sr} Hz`);
+  }
   const L = ab.getChannelData(0), R = ab.numberOfChannels > 1 ? ab.getChannelData(1) : L;
-  return { L, R };
+  return { L: new Float32Array(L), R: new Float32Array(R) };
 }
 
 async function buildClip(seconds) {
@@ -181,7 +186,7 @@ async function run() {
   const clip = await buildClip(secs);
   $('msg').innerHTML = `clip: <b>${clip.seconds.toFixed(1)} s</b> concatenated from ` +
     clip.used.map(u => `<code>${u}</code>`).join(' · ') +
-    ' — the stems are the ground truth, so SI-SDR here is measured, not estimated.';
+    ` — decoded at ${sr} Hz, stems are the ground truth, so SI-SDR here is measured, not estimated.`;
   const total = picks.length * reps;
   let done = 0;
 
